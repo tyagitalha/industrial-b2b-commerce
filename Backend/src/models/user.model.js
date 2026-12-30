@@ -1,7 +1,7 @@
 import mongoose, { Schema } from "mongoose";
 import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
-import { use } from "react";
+
 
 const userSchema = new Schema(
     {
@@ -46,11 +46,11 @@ const userSchema = new Schema(
 )
 
 userSchema.pre("save", async function (next) {
-    if (!this.isModified("password")) return next
+    if (!this.isModified("password")) return 
     this.password = await bcrypt.hash(this.password, 10)
 })
 
-userSchema.methodsisPasswordCorrect = async function (password) {
+userSchema.methods.isPasswordCorrect  = async function (password) {
     return await bcrypt.compare(password, this.password)
 }
 
